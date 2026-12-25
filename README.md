@@ -1,4 +1,4 @@
-# PRLminer
+# TheNewMiner (tnm-miner)
 
 A Pearl (PRL) miner for NVIDIA GPUs: RTX 30, 40 and 50 series.
 
@@ -13,14 +13,14 @@ NVIDIA driver 525 or newer; RTX 50 needs 580 or newer.
 ## Get it
 Download the latest archive from the **Releases** page and unpack it:
 
-    tar -xzf prlminer-<version>.tar.gz
-    cd prlminer
+    tar -xzf tnm-miner-<version>.tar.gz
+    cd tnm-miner
 
 ## Run
-    ./prlminer --pool <host:port> --wallet <your-PRL-address> --worker <name>
+    ./tnm-miner --pool <host:port> --wallet <your-PRL-address> --worker <name>
 
-Or put `PRL_POOL=`, `PRL_WALLET=` and `PRL_WORKER=` in a file named `config.env` in the same folder and run `./prlminer run`.
-See `./prlminer --help` for all options.
+Or put `PRL_POOL=`, `PRL_WALLET=` and `PRL_WORKER=` in a file named `config.env` in the same folder and run `./tnm-miner run`.
+See `./tnm-miner --help` for all options.
 
 ## Clocks
 Auto-tune is on by default wherever the miner is allowed to change clocks (root, or a desktop session with Coolbits).
