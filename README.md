@@ -7,7 +7,7 @@ A Pearl (PRL) miner for NVIDIA GPUs: RTX 30, 40 and 50 series.
 - **RTX 40**: 4060 to 4090
 - **RTX 50**: 5070 to 5090
 
-Linux x86_64 (Ubuntu 22.04 or newer, glibc 2.34+) and HiveOS. Windows: later.
+Linux x86_64 (Ubuntu 22.04 or newer, glibc 2.34+) and HiveOS on an Ubuntu 22.04 image. Older images cannot start the miner. Windows: later.
 NVIDIA driver 525 or newer; RTX 50 needs 580 or newer.
 
 ## Get it
