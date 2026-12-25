@@ -19,13 +19,25 @@ Download the latest archive from the **Releases** page and unpack it:
 ## Run
     ./tnm-miner --pool <host:port> --wallet <your-PRL-address> --worker <name>
 
-Or put `PRL_POOL=`, `PRL_WALLET=` and `PRL_WORKER=` in a file named `config.env` in the same folder and run `./tnm-miner run`.
-See `./tnm-miner --help` for all options.
+The first run saves the pool, wallet and worker in `tnm-miner.toml`. After that, `./tnm-miner` is enough.
+For a TLS pool use `--pool stratum+ssl://<host:port>`.
+
+    ./tnm-miner start       mine in the background
+    ./tnm-miner --status    hashrate and shares of each GPU
+    ./tnm-miner --stop      stop it
+    ./tnm-miner --help      all options
+
+## HiveOS
+Make a flight sheet with the miner **Custom**:
+- **Installation URL:** the link of `tnm-miner-<version>.tar.gz` on the Releases page
+- **Hash algorithm:** `pearlhash`
+- **Wallet and worker template:** `%WAL%.%WORKER_NAME%`
+- **Pool URL:** `host:port`, or `stratum+ssl://host:port` for TLS
 
 ## Clocks
 Auto-tune is on by default wherever the miner is allowed to change clocks (root, or a desktop session with Coolbits).
 It raises the core clock, locks the memory clock, and restores both on a normal exit. Use `--tune off` to keep your own clocks.
-On HiveOS your core offset, power limit and fan settings stay as you set them.
+On HiveOS it only locks the memory clock, on RTX 30 and RTX 50. Your core offset, power limit and fan settings stay as you set them.
 
 ## Fee
 1% dev fee. 0% on the project's own pool.
