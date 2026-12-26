@@ -26,8 +26,9 @@ Without questions, with any pool:
 In the background: `./tnm-miner start`, then `--status`, `--logs -f` and `--stop`. All options: `./tnm-miner --help`.
 
 ## Windows
-Unpack `tnm-miner-<version>-windows.zip` into a folder of its own and double-click `start-mining.bat`. The first time it asks for the pool
-(Enter takes our own), for your wallet and for a name for this PC. The title of the window shows that name. After a crash it starts again by itself.
+Unpack `tnm-miner-<version>-windows.zip` into a folder of its own, for example on the desktop, and double-click `start-mining.bat`. In
+`C:\Program Files` it cannot save its settings. The first time it asks for the pool (Enter takes our own), for your wallet and for a name
+for this PC. The title of the window shows that name. After a crash it starts again by itself.
 
 Windows and antivirus programs warn of every mining program. Compare the sha256 before you allow it.
 
@@ -49,7 +50,6 @@ On Windows it leaves clocks, power limit and fans as they are.
 
 ## Good to know
 - Every card tests itself before it mines.
-- `tnm-miner demo 5090x8` shows the screen with made-up cards. It uses no card and mines nothing.
 - A question? `tnm-miner report` writes one text file without wallet and password. Add it to an [issue](https://github.com/eiracoco-lang/tnm-miner/issues).
 
 ## Terms
