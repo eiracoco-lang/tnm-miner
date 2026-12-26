@@ -3,9 +3,8 @@
 A Pearl (PRL) miner for NVIDIA RTX 30, 40 and 50 cards.
 
 ## Supported
-- **RTX 30**: 3060 Ti to 3090 Ti, and A10 / A40 / RTX A6000
-- **RTX 40**: 4060 to 4090
-- **RTX 50**: 5070 to 5090
+- **RTX 30, RTX 40 and RTX 50**, and A10 / A40 / RTX A6000. We have run it on RTX 3080, 4080 SUPER, 4090, 5070 Ti and 5090. The other
+  cards run the same program, and every card tests itself before it mines.
 - **Linux** x86_64: Ubuntu 18.04 or newer (glibc 2.27+), and **HiveOS** on such an image
 - **Windows** 10 and 11, 64 bit
 - NVIDIA driver 525 or newer. RTX 50 needs 580 or newer.
@@ -17,13 +16,16 @@ Every download is on the [Releases](https://github.com/eiracoco-lang/tnm-miner/r
     tar -xzf tnm-miner-<version>.tar.gz
     cd tnm-miner
     ./tnm-miner setup      asks for the pool and for your wallet; Enter takes our own pool
-    ./tnm-miner run        mines
+    sudo ./tnm-miner run   mines
+
+Without `sudo` it mines too, but it may not tune the clocks: about 4 % less on an RTX 4080 SUPER.
 
 Without questions, with any pool:
 
-    ./tnm-miner -o stratum+ssl://HOST:PORT -u YOUR_WALLET -w NAME
+    sudo ./tnm-miner -o stratum+ssl://HOST:PORT -u YOUR_WALLET -w NAME
 
-In the background: `./tnm-miner start`, then `--status`, `--logs -f` and `--stop`. All options: `./tnm-miner --help`.
+In the background: `sudo ./tnm-miner start`, then `--status`, `--logs -f` and `--stop`. All options: `./tnm-miner --help`.
+To mine again by itself after a restart of the computer: the README in the package has the lines for systemd.
 
 ## Windows
 The newest package for Windows is [tnm-miner-1.1.0-windows.zip](https://github.com/eiracoco-lang/tnm-miner/releases/tag/v1.1.0).
@@ -39,6 +41,20 @@ Make a flight sheet with the miner **Custom**:
 - **Hash algorithm:** `pearlhash`
 - **Wallet and worker template:** `%WAL%.%WORKER_NAME%`
 - **Pool URL:** `stratum+ssl://prl-stratum.the-new.win:3334` (our own pool), or any other: `stratum+ssl://HOST:PORT` or `HOST:PORT`
+- **Extra config arguments:** empty, or options of the miner, for example `--gpus 0,2`
+
+A new version: the miner says it on the screen in one line. Put the new link into the flight sheet, the rig installs it by itself.
+
+Leave the memory clock empty in the overclock settings. The miner locks it low by itself: on an RTX 4080 SUPER that gives
+1.5 % more at full power and 13 % more at 180 W.
+
+## Several cards
+| you want | how |
+|---|---|
+| only some of the cards | `--gpus 0,2`, the numbers of nvidia-smi; `--list-devices` shows them |
+| a second pool | `-o first:port,second:port`, in HiveOS the same in the pool URL |
+| less power | set a power limit yourself, it stays; or `--tune balanced` or `--tune eco` |
+| to watch the rig from another computer | `--api-port 4068 --api-bind ADDRESS_OF_THE_RIG`: JSON, read only |
 
 ## Clocks
 Auto-tune is on by default wherever the miner is allowed to change clocks (root, or a desktop session with Coolbits).
@@ -49,9 +65,15 @@ On Windows it leaves clocks, power limit and fans as they are.
 ## Fee
 1 % developer fee. None on our own pool.
 
-## Good to know
-- Every card tests itself before it mines.
-- A question? `tnm-miner report` writes one text file without wallet and password. Add it to an [issue](https://github.com/eiracoco-lang/tnm-miner/issues).
+## If it does not work
+- **HiveOS says `Unable to install miner`:** the rig cannot reach github.com. Download the file on another computer, keep its name, put it
+  into `/hive/miners/custom/downloads/` on the rig and start the miner again.
+- **A card is shown in red as left out:** it failed its self-test, or it ended the miner three times, each time within ten
+  minutes. Lower its overclock, then stop and start the miner to try it again.
+- **The cards are paused:** the pool does not answer. They mine again by themselves when it is back. A second pool helps, see above.
+- **0 to 9 TH/s:** a second miner works on the same card. Stop all of them, start one.
+- **Anything else:** `tnm-miner report` writes one text file without wallet and password. Add it to an [issue](https://github.com/eiracoco-lang/tnm-miner/issues).
+  On HiveOS type `cd /hive/miners/custom/tnm-miner && ./tnm-miner report`.
 
 ## Terms
 © 2026. All rights reserved. Provided as is, without warranty of any kind.
