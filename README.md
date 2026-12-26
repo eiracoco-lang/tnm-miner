@@ -45,6 +45,10 @@ It raises the core clock, locks the memory clock, and restores both on a normal 
 On HiveOS it only locks the memory clock, on RTX 30 and RTX 50. Your core offset, power limit and fan settings stay as you set them.
 On Windows it leaves clocks, power limit and fans as they are.
 
+**RTX 40 with version 1.1.0 on plain Linux as root:** add `--tune-max 110`, for example `./tnm-miner run --tune-max 110`. Without it the miner
+can raise the core clock too far, about 25 minutes after its first start: the cards stop and the miner ends. HiveOS and Windows are not concerned.
+The next version will not need it.
+
 ## Fee
 1 % developer fee. None on our own pool.
 
