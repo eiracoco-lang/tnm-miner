@@ -28,7 +28,7 @@ In the background: `sudo ./tnm-miner start`, then `--status`, `--logs -f` and `-
 To mine again by itself after a restart of the computer: the README in the package has the lines for systemd.
 
 ## Windows
-The newest package for Windows is [tnm-miner-1.1.0-windows.zip](https://github.com/eiracoco-lang/tnm-miner/releases/tag/v1.1.0).
+The newest package for Windows is [tnm-miner-1.2.0-windows.zip](https://github.com/eiracoco-lang/tnm-miner/releases/tag/v1.2.0).
 Unpack it into a folder of its own, for example on the desktop, and double-click `start-mining.bat`. In
 `C:\Program Files` it cannot save its settings. The first time it asks for the pool (Enter takes our own), for your wallet and for a name
 for this PC. The title of the window shows that name. After a crash it starts again by itself.
