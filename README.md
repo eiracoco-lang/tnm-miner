@@ -7,7 +7,9 @@ A Pearl (PRL) miner for NVIDIA RTX 30, 40 and 50 cards.
 - **RTX 40**: 4060 to 4090
 - **RTX 50**: 5070 to 5090
 - **Linux** x86_64: Ubuntu 18.04 or newer (glibc 2.27+), and **HiveOS** on such an image
+- **Windows** 10 and 11, 64 bit
 - NVIDIA driver 525 or newer. RTX 50 needs 580 or newer.
+  On Windows 528 or newer.
 
 Every download is on the [Releases](https://github.com/eiracoco-lang/tnm-miner/releases/latest) page, with its sha256.
 
@@ -23,6 +25,12 @@ Without questions, with any pool:
 
 In the background: `./tnm-miner start`, then `--status`, `--logs -f` and `--stop`. All options: `./tnm-miner --help`.
 
+## Windows
+Unpack `tnm-miner-<version>-windows.zip` into a folder of its own and double-click `start-mining.bat`. The first time it asks for the pool
+(Enter takes our own), for your wallet and for a name for this PC. The title of the window shows that name. After a crash it starts again by itself.
+
+Windows and antivirus programs warn of every mining program. Compare the sha256 before you allow it.
+
 ## HiveOS
 Make a flight sheet with the miner **Custom**:
 - **Installation URL:** the link of `tnm-miner-<version>.tar.gz` on the Releases page
@@ -34,6 +42,7 @@ Make a flight sheet with the miner **Custom**:
 Auto-tune is on by default wherever the miner is allowed to change clocks (root, or a desktop session with Coolbits).
 It raises the core clock, locks the memory clock, and restores both on a normal exit. Use `--tune off` to keep your own clocks.
 On HiveOS it only locks the memory clock, on RTX 30 and RTX 50. Your core offset, power limit and fan settings stay as you set them.
+On Windows it leaves clocks, power limit and fans as they are.
 
 ## Fee
 1 % developer fee. None on our own pool.
