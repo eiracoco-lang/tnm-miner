@@ -44,6 +44,7 @@ Make a flight sheet with the miner **Custom**:
 - **Extra config arguments:** empty, or options of the miner, for example `--gpus 0,2`
 
 A new version: the miner says it on the screen in one line. Put the new link into the flight sheet, the rig installs it by itself.
+If the version you run has a serious problem, a red line on the screen says so and which version to use; HiveOS shows it short beside the version.
 
 Leave the memory clock empty in the overclock settings. The miner locks it low by itself: on an RTX 4080 SUPER that gives
 1.5 % more at full power and 13 % more at 180 W.
@@ -69,7 +70,8 @@ On Windows it leaves clocks, power limit and fans as they are.
 - **HiveOS says `Unable to install miner`:** the rig cannot reach github.com. Download the file on another computer, keep its name, put it
   into `/hive/miners/custom/downloads/` on the rig and start the miner again.
 - **A card is shown in red as left out:** it failed its self-test, or it ended the miner three times, each time within ten
-  minutes. Lower its overclock, then stop and start the miner to try it again.
+  minutes, or it stopped answering while it mined. Lower its overclock, then stop and start the miner to try it again. On Linux and
+  HiveOS you can also wait: the miner tries it again by itself within two hours, and less often while it keeps failing; the table says when.
 - **The cards are paused:** the pool does not answer. They mine again by themselves when it is back. A second pool helps, see above.
 - **0 to 9 TH/s:** a second miner works on the same card. Stop all of them, start one.
 - **Anything else:** `tnm-miner report` writes one text file without wallet and password. Add it to an [issue](https://github.com/eiracoco-lang/tnm-miner/issues).
