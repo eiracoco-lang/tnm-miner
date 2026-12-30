@@ -1,6 +1,6 @@
 # TheNewMiner (tnm-miner)
 
-A Pearl (PRL) miner for NVIDIA RTX 30, 40 and 50 cards.
+A miner for Pearl (PRL) and NEB on NVIDIA RTX 30, 40 and 50 cards.
 
 ## Supported
 - **RTX 30, RTX 40 and RTX 50**, and A10 / A40 / RTX A6000. We have run it on RTX 3080, 4080 SUPER, 4090, 5070 Ti and 5090. The other
@@ -43,11 +43,36 @@ Make a flight sheet with the miner **Custom**:
 - **Pool URL:** `stratum+ssl://prl-stratum.the-new.win:3334` (our own pool), or any other: `stratum+ssl://HOST:PORT` or `HOST:PORT`
 - **Extra config arguments:** empty, or options of the miner, for example `--gpus 0,2`
 
+To see the table of the cards type `miner` in the Hive shell; Ctrl+A, then D leaves it, and it mines on.
+
 A new version: the miner says it on the screen in one line. Put the new link into the flight sheet, the rig installs it by itself.
 If the version you run has a serious problem, a red line on the screen says so and which version to use; HiveOS shows it short beside the version.
 
 Leave the memory clock empty in the overclock settings. The miner locks it low by itself: on an RTX 4080 SUPER that gives
 1.5 % more at full power and 13 % more at 180 W.
+
+## NEB
+The same download mines NEB (Neural Engine Byte). Put the word `neb` behind the name of the program:
+
+    ./tnm-miner neb setup      asks for the pool and for your NEB wallet; Enter takes our own pool
+    sudo ./tnm-miner neb run   mines
+
+Without questions: `./tnm-miner neb -o HOST:PORT -u YOUR_NEB_WALLET -w NAME`. In the background: `neb start`, then `neb --status`,
+`neb --logs -f` and `neb --stop`. NEB has settings and a log of its own: what you set for Pearl stays as it is.
+
+In **HiveOS** take the same flight sheet with your NEB address (it starts with `neb1`) in the wallet, hash algorithm `neb` and the pool URL
+`neb-tcp.the-new.win:13442` (our own pool). The address decides which coin is mined.
+
+- We have run it on an RTX 3080. The other cards run the same program, and every card tests itself before it mines.
+- Pools: tried with our own and with HeroMiners, LuckyPool, Suprnova, KoboldPool, K1Pool and VeinPool. A pool that speaks only the official
+  protocol `neb-pool/1` does not work yet; the miner says so.
+- One card mines one coin at a time. With several cards `--gpus` gives each coin its own.
+- While it mines NEB the miner locks the memory clock low, where it may (HiveOS, or `sudo`): on an RTX 3080 the same hashrate with about 35 W less.
+  Core clock, power limit and fans stay as you set them. `--tune off` leaves the memory clock alone too.
+- RTX 40 and 50: a memory lock of your own at 810 MHz, as many set it for Pearl, makes NEB slow. Leave the memory clock empty for NEB and the miner
+  chooses; on HiveOS it says so on the screen.
+- The hashrate moves with every new block, for every miner: on one day the same RTX 3080 showed between 750 and 1200 MH/s. That is no fault of the card.
+  To compare two miners or two settings, run them in turns within the same hour.
 
 ## Several cards
 | you want | how |
@@ -71,7 +96,8 @@ On Windows it leaves clocks, power limit and fans as they are.
   into `/hive/miners/custom/downloads/` on the rig and start the miner again.
 - **A card is shown in red as left out:** it failed its self-test, or it ended the miner three times, each time within ten
   minutes, or it stopped answering while it mined. Lower its overclock, then stop and start the miner to try it again. On Linux and
-  HiveOS you can also wait: the miner tries it again by itself within two hours, and less often while it keeps failing; the table says when.
+  HiveOS you can also wait: the miner tries it again by itself within two hours, and less often while it keeps failing; the table says when. (Not while it mines NEB:
+  there stop the miner and start it again.)
 - **The cards are paused:** the pool does not answer. They mine again by themselves when it is back. A second pool helps, see above.
 - **0 to 9 TH/s:** a second miner works on the same card. Stop all of them, start one.
 - **Anything else:** `tnm-miner report` writes one text file without wallet and password. Add it to an [issue](https://github.com/eiracoco-lang/tnm-miner/issues).
