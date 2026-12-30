@@ -63,15 +63,16 @@ Without questions: `./tnm-miner neb -o HOST:PORT -u YOUR_NEB_WALLET -w NAME`. In
 In **HiveOS** take the same flight sheet with your NEB address (it starts with `neb1`) in the wallet, hash algorithm `neb` and the pool URL
 `neb-tcp.the-new.win:13442` (our own pool). The address decides which coin is mined.
 
-- We have run it on an RTX 3080. The other cards run the same program, and every card tests itself before it mines.
+- 1.3.2 ran on an RTX 3080 and an RTX 3070, earlier builds of it on an RTX 4090 and an RTX 5090. Every card tests itself before it mines.
 - Pools: tried with our own and with HeroMiners, LuckyPool, Suprnova, KoboldPool, K1Pool and VeinPool. A pool that speaks only the official
   protocol `neb-pool/1` does not work yet; the miner says so.
 - One card mines one coin at a time. With several cards `--gpus` gives each coin its own.
+- **The hashrate of NEB goes up and down, and that is normal.** Every block brings other models, easier or harder ones, for every miner alike: the same RTX 3080 makes about 800 MH/s on
+  some and 1250 on others. Judge your card by its watts, its core clock and its rejected shares, and compare two miners only at the same time.
 - While it mines NEB the miner locks the memory clock low, where it may (HiveOS, or `sudo`): on an RTX 3080 the same hashrate with about 35 W less.
   Core clock, power limit and fans stay as you set them. `--tune off` leaves the memory clock alone too.
 - RTX 40 and 50: a memory lock of your own at 810 MHz, as many set it for Pearl, makes NEB slow. Leave the memory clock empty for NEB and the miner
   chooses; on HiveOS it says so on the screen.
-- The hashrate moves with every new block, for every miner: on one day the same RTX 3080 showed between 750 and 1200 MH/s. That is no fault of the card.
   To compare two miners or two settings, run them in turns within the same hour.
 
 ## Several cards
